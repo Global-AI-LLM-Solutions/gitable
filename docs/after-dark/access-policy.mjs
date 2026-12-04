@@ -40,7 +40,11 @@ const validAuCodeReview = (e) => validEvidence(e) &&
   e.serviceClassificationReviewed === true &&
   e.headTermsRiskProfileDocumented === true &&
   e.class1cAndClass2RiskAssessmentCompleted === true &&
-  e.regulatorInformationResponseProcessVerified === true;
+  e.regulatorInformationResponseProcessVerified === true &&
+  e.fakeNudeNoticePowersReviewed === true &&
+  e.digitalDutyOfCare2027CommencementRechecked === true &&
+  e.childPrivacyCodeScopeReviewed === true &&
+  e.childPrivacySensitiveDataDestructionReviewed === true;
 export function decideMediaAccess(request, release = RELEASE) {
   const deny = reason => ({allow:false, reason});
   if (!request || !isoCountry(request.country)) return deny("country-unverified");
@@ -51,8 +55,12 @@ export function decideMediaAccess(request, release = RELEASE) {
   if (!validEvidence(request.ageAssertion) || request.ageAssertion.over18 !== true || request.ageAssertion.country !== request.country) return deny("age-not-verified");
   // eSafety's published direction dated 6 November 2026 enforced existing
   // risk-profile and risk-assessment duties for a relevant electronic service.
-  // Any future AU release must carry current server evidence of classification,
-  // documented risk reasoning, completed assessment and regulator response.
+  // The Online Safety Amendment (Digital Duty of Care) Act 2026 was assented
+  // on 2 December 2026. Its fake-nude service notice powers commenced on
+  // 3 December 2026; the general digital duty commences on 2 December 2027.
+  // OAIC also published final Children's Online Privacy Code changes on
+  // 4 December 2026 ahead of registration. Any future AU release must carry
+  // current server evidence for scope, data-destruction and commencement review.
   if (request.country === "AU" && !validAuCodeReview(request.auCodeReview)) return deny("au-code-review-incomplete");
   // Ofcom's HEAA guidance update of 16 November 2026 emphasises ongoing
   // effectiveness, provider due diligence, anti-circumvention, appeal and
@@ -63,6 +71,14 @@ export function decideMediaAccess(request, release = RELEASE) {
   // decision; no browser-supplied assertion can satisfy this gate.
   if (request.country === "GB" && !validUkHeaaReview(request.ukHeaaReview)) return deny("uk-heaa-review-incomplete");
   if (!request.media || request.media.licensed !== true || request.media.allPerformersVerifiedAdultsAtProduction !== true || request.media.consentVerified !== true || request.media.humanModerated !== true || request.media.appearsUnderageOrAgeUncertain !== false || request.media.revoked !== false) return deny("media-not-cleared");
+  // Australian fake-nude notice powers can reach services predominantly designed
+  // or used to generate material that falsely depicts a real person nude or in
+  // sexual activity. Deny such material globally unless the record expressly says
+  // it is not in that category; browser assertions cannot satisfy this control.
+  if (request.media.isFakeNudeMaterial !== false ||
+      request.media.generatedOrAlteredToFalselyDepictRealPersonNude !== false) {
+    return deny("fake-nude-material-prohibited-or-unreviewed");
+  }
   // England and Wales criminalised possession/publication of specified realistic
   // pornographic depictions from 6 November 2026. Until a verified classifier
   // and qualified legal review exist, these categories are denied everywhere.
@@ -78,6 +94,11 @@ export function decideMediaAccess(request, release = RELEASE) {
 export function decideMonetisation(request, release = RELEASE) {
   if (!release || release.monetisationApproved !== true) return {allow:false, reason:"commercial-release-not-approved"};
   const access = decideMediaAccess(request, release);
-  if (!access.allow || request?.partner?.signedAgreement !== true || request.partner.revoked !== false || request.partner.explicitCommercialUseRights !== true || request.partner.privacyReviewApproved !== true) return {allow:false, reason:"commercial-evidence-incomplete"};
+  if (!access.allow) return {allow:false, reason:"commercial-evidence-incomplete"};
+  if (request?.partner?.isFakeNudeGeneratorOrService !== false ||
+      request.partner.predominantlyUsedForFakeNudeMaterial !== false) {
+    return {allow:false, reason:"fake-nude-service-prohibited-or-unreviewed"};
+  }
+  if (request.partner.signedAgreement !== true || request.partner.revoked !== false || request.partner.explicitCommercialUseRights !== true || request.partner.privacyReviewApproved !== true) return {allow:false, reason:"commercial-evidence-incomplete"};
   return {allow:true,reason:"approved"};
 }
