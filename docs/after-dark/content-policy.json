@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "project": "After Dark",
   "status": "research-and-non-explicit-preview-only",
   "default": "deny",
@@ -23,7 +23,11 @@
       "strangulationOrSuffocation": "deny",
       "prohibitedFamilialSexualActivity": "deny",
       "sexualActivityWithOrRoleplayingPersonUnder16": "deny",
-      "requiresVerifiedCategoryReview": true
+      "requiresVerifiedCategoryReview": true,
+      "australiaFakeNudeNoticePowersEffectiveDate": "2026-12-03",
+      "fakeNudeMaterial": "deny",
+      "fakeNudeGeneratorOrServiceDestination": "deny",
+      "requiresExplicitNotFakeNudeEvidence": true
     }
   },
   "monetisation": {
@@ -62,7 +66,9 @@
     "Accessible complaint/takedown and provenance systems",
     "Advertiser-owned or commercially licensed thumbnails only, including explicit approval for embedding/hotlinking when applicable",
     "Each thumbnail individually reviewed for rights, performer age verification, apparent-age ambiguity and jurisdiction",
-    "No outbound affiliate link until partner-issued URL, legal eligibility and host rules verified"
+    "No outbound affiliate link until partner-issued URL, legal eligibility and host rules verified",
+    "No thumbnail, affiliate destination, advertisement, referral or hosting support for fake-nude or nudify generators/services",
+    "For Australia, document the 3 December 2026 fake-nude notice powers, the 2 December 2027 digital-duty commencement and Children's Online Privacy Code scope/data-destruction controls before any release"
   ],
   "providerCandidates": [
     {
