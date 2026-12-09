@@ -44,7 +44,16 @@ const validAuCodeReview = (e) => validEvidence(e) &&
   e.fakeNudeNoticePowersReviewed === true &&
   e.digitalDutyOfCare2027CommencementRechecked === true &&
   e.childPrivacyCodeScopeReviewed === true &&
-  e.childPrivacySensitiveDataDestructionReviewed === true;
+  e.childPrivacyCodeRegisteredInstrumentReviewed === true &&
+  e.childPrivacyStrictNecessityDefaultVerified === true &&
+  e.childPrivacyBestInterestsAssessmentVerified === true &&
+  e.childPrivacyConsentAndAgeRulesReviewed === true &&
+  e.childPrivacyDirectMarketingAndProfilingReviewed === true &&
+  e.childPrivacyTransparencyAndComplaintsVerified === true &&
+  e.childPrivacyGeolocationAndMonitoringNoticeReviewed === true &&
+  e.childPrivacyPiaAndTrainingVerified === true &&
+  e.childPrivacySensitiveDataDestructionReviewed === true &&
+  e.childPrivacy2027CommencementRechecked === true;
 export function decideMediaAccess(request, release = RELEASE) {
   const deny = reason => ({allow:false, reason});
   if (!request || !isoCountry(request.country)) return deny("country-unverified");
@@ -58,9 +67,12 @@ export function decideMediaAccess(request, release = RELEASE) {
   // The Online Safety Amendment (Digital Duty of Care) Act 2026 was assented
   // on 2 December 2026. Its fake-nude service notice powers commenced on
   // 3 December 2026; the general digital duty commences on 2 December 2027.
-  // OAIC also published final Children's Online Privacy Code changes on
-  // 4 December 2026 ahead of registration. Any future AU release must carry
-  // current server evidence for scope, data-destruction and commencement review.
+  // OAIC registered the Privacy (Children's Online Privacy) Code 2026 on
+  // 10 December 2026. It commences after the 12-month implementation period.
+  // Any future AU release must carry current server evidence for scope,
+  // strict-necessity defaults, best interests, age/consent, direct marketing,
+  // transparency/complaints, geolocation/monitoring notices, PIAs/training,
+  // prompt destruction of age-check data, and commencement review.
   if (request.country === "AU" && !validAuCodeReview(request.auCodeReview)) return deny("au-code-review-incomplete");
   // Ofcom's HEAA guidance update of 16 November 2026 emphasises ongoing
   // effectiveness, provider due diligence, anti-circumvention, appeal and
