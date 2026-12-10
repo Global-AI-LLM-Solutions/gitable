@@ -45,6 +45,8 @@ const validAuCodeReview = (e) => validEvidence(e) &&
   e.digitalDutyOfCare2027CommencementRechecked === true &&
   e.childPrivacyCodeScopeReviewed === true &&
   e.childPrivacyCodeRegisteredInstrumentReviewed === true &&
+  e.childPrivacyLikelyAccessAssessmentRecorded === true &&
+  e.childPrivacyNoPreVerificationAccessVerified === true &&
   e.childPrivacyStrictNecessityDefaultVerified === true &&
   e.childPrivacyBestInterestsAssessmentVerified === true &&
   e.childPrivacyConsentAndAgeRulesReviewed === true &&
@@ -69,10 +71,14 @@ export function decideMediaAccess(request, release = RELEASE) {
   // 3 December 2026; the general digital duty commences on 2 December 2027.
   // OAIC registered the Privacy (Children's Online Privacy) Code 2026 on
   // 10 December 2026. It commences after the 12-month implementation period.
-  // Any future AU release must carry current server evidence for scope,
-  // strict-necessity defaults, best interests, age/consent, direct marketing,
-  // transparency/complaints, geolocation/monitoring notices, PIAs/training,
-  // prompt destruction of age-check data, and commencement review.
+  // OAIC guidance published on 10 December 2026 adds that an adult-only
+  // service should keep a recorded likely-access assessment and, to stay
+  // generally outside Code scope, use robust assurance that exposes no part
+  // of the service before verification. Any future AU release must carry
+  // current server evidence for those controls, strict-necessity defaults,
+  // best interests, age/consent, direct marketing, transparency/complaints,
+  // geolocation/monitoring notices, PIAs/training, prompt destruction of
+  // age-check data, and commencement review.
   if (request.country === "AU" && !validAuCodeReview(request.auCodeReview)) return deny("au-code-review-incomplete");
   // Ofcom's HEAA guidance update of 16 November 2026 emphasises ongoing
   // effectiveness, provider due diligence, anti-circumvention, appeal and
