@@ -42,6 +42,11 @@ const validAuCodeReview = (e) => validEvidence(e) &&
   e.class1cAndClass2RiskAssessmentCompleted === true &&
   e.regulatorInformationResponseProcessVerified === true &&
   e.fakeNudeNoticePowersReviewed === true &&
+  e.twoAppropriateAgeAssuranceMethodsVerified === true &&
+  e.pornographicMaterialAccessControlVerified === true &&
+  e.digitalDutyRiskAssessmentRecordedAndRetained === true &&
+  e.complaintAndDisputeProcessScopeReviewed === true &&
+  e.currentCodesTo2027TransitionReviewed === true &&
   e.digitalDutyOfCare2027CommencementRechecked === true &&
   e.childPrivacyCodeScopeReviewed === true &&
   e.childPrivacyCodeRegisteredInstrumentReviewed === true &&
@@ -69,6 +74,12 @@ export function decideMediaAccess(request, release = RELEASE) {
   // The Online Safety Amendment (Digital Duty of Care) Act 2026 was assented
   // on 2 December 2026. Its fake-nude service notice powers commenced on
   // 3 December 2026; the general digital duty commences on 2 December 2027.
+  // From that commencement, where a child could foreseeably encounter
+  // pornographic material, section 27D requires a choice of at least two
+  // appropriate age-assurance measures plus access controls, where technically
+  // feasible and reasonably practicable. Risk assessments and any prescribed
+  // complaint/dispute process must also be reviewed and retained. The existing
+  // codes remain the current baseline until the scheduled 2027 transition.
   // OAIC registered the Privacy (Children's Online Privacy) Code 2026 on
   // 10 December 2026. It commences after the 12-month implementation period.
   // OAIC guidance published on 10 December 2026 adds that an adult-only
@@ -120,3 +131,4 @@ export function decideMonetisation(request, release = RELEASE) {
   if (request.partner.signedAgreement !== true || request.partner.revoked !== false || request.partner.explicitCommercialUseRights !== true || request.partner.privacyReviewApproved !== true) return {allow:false, reason:"commercial-evidence-incomplete"};
   return {allow:true,reason:"approved"};
 }
+
