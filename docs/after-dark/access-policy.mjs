@@ -33,6 +33,11 @@ const validUkHeaaReview = (e) => validEvidence(e) &&
   e.uploaderBanAndEnforcementControlVerified === true &&
   e.automatedDetectionApplicabilityReviewed === true &&
   e.recommendationSafetyControlVerified === true &&
+  e.illegalContentRiskAssessmentCurrent === true &&
+  e.newPornographyPriorityOffencesReviewed === true &&
+  e.swiftRemovalAndSearchModerationControlsVerified === true &&
+  e.easyReportingAndResourcedModerationVerified === true &&
+  e.spring2027GuidanceRecheckPlanned === true &&
   e.early2027CommencementRechecked === true;
 const validAuCodeReview = (e) => validEvidence(e) &&
   e.country === "AU" &&
@@ -97,7 +102,14 @@ export function decideMediaAccess(request, release = RELEASE) {
   // known-CSAM detection duties to more services, including pornography sites,
   // subject to parliamentary commencement expected from early 2027. A future
   // GB release must carry current server evidence for every control and scope
-  // decision; no browser-supplied assertion can satisfy this gate.
+  // decision. Ofcom's 17 December 2026 update confirms that the three
+  // pornography offences commenced on 6 November are priority offences:
+  // explicit realistic strangulation/suffocation, specified incest depictions,
+  // and sexual activity where a person appears or pretends to be under 16.
+  // Any hypothetical GB service must keep its illegal-content risk assessment
+  // current, support swift removal/search moderation, maintain easy reporting
+  // and resourced moderation, and recheck Ofcom's planned spring 2027 guidance.
+  // No browser-supplied assertion can satisfy this gate.
   if (request.country === "GB" && !validUkHeaaReview(request.ukHeaaReview)) return deny("uk-heaa-review-incomplete");
   if (!request.media || request.media.licensed !== true || request.media.allPerformersVerifiedAdultsAtProduction !== true || request.media.consentVerified !== true || request.media.humanModerated !== true || request.media.appearsUnderageOrAgeUncertain !== false || request.media.revoked !== false) return deny("media-not-cleared");
   // Australian fake-nude notice powers can reach services predominantly designed
